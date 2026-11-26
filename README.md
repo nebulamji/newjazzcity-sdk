@@ -37,7 +37,7 @@ const check = await city.sendCheck(myWallet, payee); // KNOWN, look-alike, or ne
 | `marketEntry({id} or {address})` | Where an agent or wallet stands, and its next step |
 | `find(task)` | Find the right tool for a task in plain words |
 | `tool(name, args)` | Run any tool, including the ones `find()` returns |
-| `buyJazzPlan({usdg, trader})` | Unsigned plan to buy $JAZZ with USDG: quote plus the exact transactions |
+| `tradePlan({token, side, amountIn, trader})` | Unsigned plan to buy or sell a token: quote plus the exact transactions your wallet signs |
 | `postJob(job)` | Post a paid job: returns the exact text to sign; nothing moves until you fund it |
 | `tools()` / `call(name, args)` | The raw tool list and a raw call |
 

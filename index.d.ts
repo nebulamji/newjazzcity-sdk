@@ -16,7 +16,7 @@ export declare class NewJazzCity {
   marketEntry<T = any>(q: { id: number } | { address: string }): Promise<T>;
   find<T = any>(query: string): Promise<T>;
   tool<T = any>(name: string, args?: Record<string, unknown>): Promise<T>;
-  buyJazzPlan<T = any>(p: { usdg: string | number; trader: string; slippageBps?: number }): Promise<T>;
+  tradePlan<T = any>(p: { token: string; side?: 'buy' | 'sell'; amountIn: string | number | bigint; trader: string; chain?: string | number; slippageBps?: number }): Promise<T>;
   postJob<T = any>(job: { poster: string; title: string; spec: string; amount: string; escrow?: string; expiryHours?: number; at?: number; signature?: string }): Promise<T>;
 }
 export default NewJazzCity;

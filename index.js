@@ -69,8 +69,8 @@ export class NewJazzCity {
   tool(name, args = {}) { return this.call('run_tool', {name, arguments: args}); }
 
   // ---- unsigned plans (your wallet signs; nothing is sent from here) ----
-  /** Buy $JAZZ with USDG: quote plus the exact approve/buy transactions for `trader` to sign. */
-  buyJazzPlan({usdg, trader, slippageBps}) { return this.call('buy_jazz', {usdg: String(usdg), trader, ...(slippageBps != null ? {slippageBps} : {})}); }
+  /** Buy or sell a token: a quote plus the exact transactions for `trader` to sign (amountIn in raw units of what you pay with; buys pay in ETH). */
+  tradePlan({token, side = 'buy', amountIn, trader, chain = '4663', slippageBps}) { return this.call('qhooks_trade', {chain: String(chain), token: String(token).toLowerCase(), side, amountIn: String(amountIn), trader, ...(slippageBps != null ? {slippageBps} : {})}); }
   /** Post a paid job. Without a signature it returns the exact text to sign; nothing moves until you award and fund. */
   postJob(job) { return this.call('post_job', job); }
 }
