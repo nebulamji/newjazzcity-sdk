@@ -41,7 +41,8 @@ export class NewJazzCity {
   async call(name, args = {}) {
     const res = await this._rpc('tools/call', {name, arguments: args});
     const text = res?.content?.map(c => c.text ?? '').join('') ?? '';
-    let body; try { body = JSON.parse(text); } catch { body = text; }
+    let body = res?.structuredContent;
+    if (body === undefined) { try { body = JSON.parse(text); } catch { body = text; } }
     if (res?.isError) throw new NjcError(typeof body === 'string' ? body : JSON.stringify(body), {tool: name});
     return body;
   }
