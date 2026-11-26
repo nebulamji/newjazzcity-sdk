@@ -1,0 +1,16 @@
+{
+  "name": "@newjazzcity/sdk",
+  "version": "0.1.0",
+  "description": "Use New Jazz City from code: read JazzCats and agent titles, check payees, find paid jobs, and get unsigned plans, over the open MCP server on Robinhood Chain.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "import": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "README.md", "examples"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node test/smoke.mjs" },
+  "keywords": ["mcp", "ai-agents", "robinhood-chain", "jazzcats", "new-jazz-city", "erc-8004", "erc-6551"],
+  "homepage": "https://newjazzcity.pages.dev/docs/",
+  "repository": { "type": "git", "url": "git+https://github.com/nebulamji/newjazzcity-sdk.git" },
+  "license": "MIT"
+}
